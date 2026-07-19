@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Tre Fratelli · Pizza e Kebab d'Asporto · Boltiere (BG)</title>
+<meta name="description" content="Tre Fratelli — Pizza artigianale, Kebab, Forno a legna. Piazza IV Novembre 2, Boltiere (BG). Ordina su WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============ DESIGN TOKENS ============ */
+  :root{
+    --bg:         #0f0a00;
+    --surface:    #1c1208;
+    --surface2:   #2a1c0e;
+    --red:        #c8102e;
+    --red-dim:    rgba(200,16,46,.13);
+    --gold:       #f0b429;
+    --gold-dim:   rgba(240,180,41,.12);
+    --green:      #25d366;
+    --text:       #f5ede0;
+    --muted:      #9c8a72;
+    --border:     rgba(255,255,255,.06);
+    --radius:     12px;
+    --nav-h:      54px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html{ scroll-behavior:smooth; scroll-padding-top: calc(var(--nav-h) + 8px); }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{ font-family:'Oswald',sans-serif; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img,svg{ display:block; max-width:100%; }
+  button{ font-family:inherit; border:none; background:none; cursor:pointer; color:inherit; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  }
+
+
+  :focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:4px; }
+
+  .container{ max-width:720px; margin:0 auto; padding:0 20px; margin-top: 40px; margin-bottom: 20px;}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:calc(var(--nav-h) + 24px) 24px 40px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 120% 70% at 50% 15%, rgba(200,16,46,.30), transparent 60%),
+      radial-gradient(ellipse 90% 60% at 50% 100%, rgba(240,180,41,.08), transparent 65%),
+      var(--bg);
+  }
+  .hero::before{
+    /* subtle inline SVG brick/wood texture */
+    content:"";
+    position:absolute; inset:0;
+    opacity:.06;
+    pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'><rect width='120' height='60' fill='none'/><g stroke='%23f5ede0' stroke-width='1' fill='none'><path d='M0 0h60v30H0z'/><path d='M60 0h60v30H60z'/><path d='M-30 30h60v30h-60z'/><path d='M30 30h60v30H30z'/><path d='M90 30h60v30H90z'/></g></svg>");
+    background-size:120px 60px;
+  }
+  .hero-content{ position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; }
+
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:.68rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:28px;
+    opacity:0;
+    animation:fadeUp .8s ease forwards .1s;
+
+  }
+
+  .logo-frame{
+    position:relative;
+    overflow:hidden;
+    max-width: 800px;
+    width: 100%;
+    height: auto;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .3s;
+  }
+  .logo-frame img{
+    width:100%; height:100%;
+    object-fit:cover;
+    border-radius:50%;
+    display:block;
+    animation: rotate-logo 1.2s ease-in-out;
+  }
+  @keyframes rotate-logo{
+    0%{ transform: rotate(180deg);}
+    100%{transform: rotate(0deg);}
+  }
+
+  .hero-sub{
+    font-family:'Inter',sans-serif;
+    font-weight:300;
+    font-style:italic;
+    font-size:clamp(.95rem,3vw,1.15rem);
+    color:var(--muted);
+    margin-top:22px;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .75s;
+  }
+
+  .flame-dots{
+    display:flex; gap:10px; margin-top:30px;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .9s;
+  }
+  .flame-dots span{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--gold);
+    animation:pulseDot 1.8s ease-in-out infinite;
+  }
+  .flame-dots span:nth-child(2){ animation-delay:.25s; }
+  .flame-dots span:nth-child(3){ animation-delay:.5s; }
+
+  .hero-cta{
+    margin-top:36px;
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--green);
+    color:#04210f;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:.95rem;
+    padding:15px 30px;
+    border-radius:999px;
+    box-shadow:0 0 0 0 rgba(37,211,102,.5);
+    animation:fadeUp .9s ease forwards 1.05s, pulseCta 2.4s ease-in-out 2s infinite;
+    opacity:0;
+  }
+  .hero-cta svg{ width:19px; height:19px; flex-shrink:0; }
+
+  .scroll-hint{
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+    color:var(--muted);
+    animation:bounce 2.2s ease-in-out infinite;
+    z-index:2;
+  }
+  .scroll-hint:hover{
+    cursor: pointer;
+  }
+
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(16px);} to{ opacity:1; transform:translateY(0);} }
+  @keyframes pulseDot{ 0%,100%{ opacity:.35; transform:scale(1);} 50%{ opacity:1; transform:scale(1.35);} }
+  @keyframes pulseCta{
+    0%,100%{ box-shadow:0 0 0 0 rgba(37,211,102,.45); }
+    50%{ box-shadow:0 0 0 12px rgba(37,211,102,0); }
+  }
+  @keyframes bounce{ 0%,100%{ transform:translate(-50%,0);} 50%{ transform:translate(-50%,8px);} }
+
+  /* ============ STICKY NAV ============ */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    height:var(--nav-h);
+    display:flex; align-items:center;
+    background:rgba(15,10,0,.72);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-scroll{
+    display:flex; gap:6px;
+    justify-content:center;
+    overflow-x:auto;
+    padding:0 16px;
+    scrollbar-width:none;
+    width:100%;
+  }
+  .nav-scroll::-webkit-scrollbar{ display:none; }
+  .nav-btn{
+    flex-shrink:0;
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:.78rem;
+    color:var(--muted);
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid transparent;
+    white-space:nowrap;
+    transition:color .2s, border-color .2s, background .2s;
+  }
+  .nav-btn:hover, .nav-btn:focus-visible{ color:var(--text); border-color:var(--border); }
+  .nav-btn[data-accent="red"]:hover{ color:var(--red); background:var(--red-dim); border-color:rgba(200,16,46,.3); }
+  .nav-btn[data-accent="gold"]:hover{ color:var(--gold); background:var(--gold-dim); border-color:rgba(240,180,41,.3); }
+
+  /* ============ SECTIONS ============ */
+  section{ padding:56px 0 12px; }
+  .section-head{
+    display:flex; align-items:flex-start; gap:12px;
+    margin-bottom:22px;
+    padding-left:14px;
+    position:relative;
+  }
+  .section-head::before{
+    content:"";
+    position:absolute; left:0; top:2px; bottom:2px;
+    width:4px; border-radius:2px;
+    background:var(--stripe, var(--gold));
+  }
+  .section-head h2{
+    font-weight:600;
+    font-size:1.5rem;
+    line-height:1.1;
+  }
+  .section-head .sub{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:.66rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:5px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+    gap:10px;
+    opacity:0; transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .grid.in-view{ opacity:1; transform:translateY(0); }
+
+  .dish{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:14px 14px 12px;
+    transition:transform .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .dish:hover{ transform:translateY(-3px); border-color:var(--accent-border, var(--gold)); background:var(--surface2); }
+  .dish .emoji{ font-size:1.3rem; margin-bottom:8px; opacity:.9; }
+  .dish h3{
+    font-weight:500;
+    font-size:.9rem;
+    line-height:1.2;
+    margin-bottom:3px;
+  }
+  .dish p{
+    font-family:'Inter',sans-serif;
+    font-weight:300;
+    font-size:.72rem;
+    line-height:1.35;
+    color:var(--muted);
+    margin-bottom:10px;
+    min-height:0;
+  }
+  .dish .price{
+    font-weight:700;
+    font-size:1.05rem;
+    color:var(--price-color, var(--gold));
+  }
+  .dish.pizza .price{ color:var(--gold); }
+  .dish.kebab .price{ color:var(--red); }
+
+  /* ============ OFFERTE ============ */
+  .offerte{
+    background:linear-gradient(180deg, rgba(240,180,41,.10), rgba(240,180,41,.02) 70%);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding: 10px;
+    margin-top: 50px;
+    margin-bottom: 30px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 120% 70% at 50% 15%, rgba(200,16,46,.30), transparent 60%),
+      radial-gradient(ellipse 90% 60% at 50% 100%, rgba(240,180,41,.08), transparent 65%),
+      var(--bg);
+  }
+  .offerte::before{
+    /* subtle inline SVG brick/wood texture */
+    content:"";
+    position:absolute; inset:0;
+    opacity:.06;
+    pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'><rect width='120' height='60' fill='none'/><g stroke='%23f5ede0' stroke-width='1' fill='none'><path d='M0 0h60v30H0z'/><path d='M60 0h60v30H60z'/><path d='M-30 30h60v30h-60z'/><path d='M30 30h60v30H30z'/><path d='M90 30h60v30H90z'/></g></svg>");
+    background-size:120px 60px;
+  }
+  .offerte .section-head h2{ color:var(--red); }
+  .offer-list{ display:flex; flex-direction:column; gap:9px; }
+  .offer-row{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:13px 16px;
+  }
+  .offer-row .name{ font-family:'Inter',sans-serif; font-weight:500; font-size:.85rem; }
+  .offer-row .price{ font-family:'Oswald',sans-serif; font-weight:700; font-size:1.05rem; color:var(--gold); flex-shrink:0; }
+  .offerte-note{
+    margin-top:16px;
+    text-align:center;
+    font-size:.72rem;
+    color:var(--muted);
+    letter-spacing:.04em;
+  }
+
+  /* ============ CONSEGNA ============ */
+  .consegna-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .consegna-item{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:14px;
+    display:flex; align-items:center; gap:10px;
+    font-size:.8rem;
+  }
+  .consegna-item .ic{ font-size:1.15rem; flex-shrink:0; }
+
+  /* ============ INFO ============ */
+  .info-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .info-row{ display:flex; gap:12px; align-items:flex-start; font-size:.85rem; line-height:1.4; }
+  .info-row .ic{ font-size:1.05rem; flex-shrink:0; }
+  .maps-btn{
+    margin-top:6px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--gold);
+    color:#231502;
+    font-weight:600;
+    font-size:.85rem;
+    padding:13px 18px;
+    border-radius:999px;
+    transition:filter .2s;
+  }
+  .maps-btn:hover{ filter:brightness(1.08); }
+
+  /* ============ FOOTER ============ */
+  footer{
+    text-align:center;
+    padding:40px 20px 30px;
+    color:var(--muted);
+    font-size:.78rem;
+  }
+  footer .credit{ margin-top:8px; font-size:.68rem; }
+  footer .credit a{ color:var(--gold); }
+  footer .credit a:hover{ text-decoration:underline; }
+
+  /* ============ FLOATING WHATSAPP ============ */
+  .fab{
+    position:fixed; right:18px; bottom:18px; z-index:60;
+    width:54px; height:54px; border-radius:50%;
+    background:var(--green);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 18px rgba(0,0,0,.4), 0 0 0 0 rgba(37,211,102,.5);
+    animation:pulseCta 2.6s ease-in-out infinite;
+  }
+  .fab svg{ width:26px; height:26px; }
+
+  @media (min-width:640px){
+    .grid{ grid-template-columns:repeat(auto-fill, minmax(170px,1fr));}
+    .offerte{max-width: 680px; margin: 0 auto; margin-top: 40px; margin-bottom: 40px; border-radius: 12px;}
+  }
+  @media (max-width:640px){
+    .eyebrow{font-size:.55rem;}
+    body{
+      margin-top: -80px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ БЛОК СТИКЕР-НАВИГАЦИИ ============ -->
+<nav class="nav" aria-label="Menu categorie">
+  <!-- Контейнер для скролла -->
+  <div class="nav-scroll" id="navScroll">
+    <!-- Кнопка категории Pizze -->
+    <button class="nav-btn" data-target="pizze" data-accent="red">🍕 Pizze</button>
+    <!-- Кнопка категории Kebab -->
+    <button class="nav-btn" data-target="kebab" data-accent="gold">🥙 Kebab &amp; Panini</button>
+    <!-- Кнопка категории Offerte -->
+    <button class="nav-btn" data-target="offerte" data-accent="gold">⭐ Offerte</button>
+    <!-- Кнопка категории Contatti -->
+    <button class="nav-btn" data-target="consegna" data-accent="gold">📞 Contatti</button>
+  <!-- Конец контейнера скролла -->
+  </div>
+<!-- Конец навигации -->
+</nav>
+
+<!-- ============ БЛОК HERO (ГЛАВНЫЙ ЭКРАН) ============ -->
+<header class="hero" id="top">
+  <!-- Контент главного экрана -->
+  <div class="hero-content">
+    <!-- Надзаголовок с локацией -->
+    <p class="eyebrow">• BOLTIERE · BERGAMO · DAL FORNO A LEGNA •</p>
+    <!-- Контейнер логотипа -->
+    <div class="logo-frame">
+
+      <img src="img/logo.png" alt="Tre Fratelli">
+
+    </div>
+    <!-- Подзаголовок -->
+    <p class="hero-sub">Pizza artigianale · Kebab · Forno a legna</p>
+    <!-- Анимация точек/огня -->
+    <div class="flame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <!-- Кнопка заказа через WhatsApp -->
+    <a class="hero-cta" id="heroWhatsapp" href="#" target="_blank" rel="noopener">
+      <!-- Иконка WhatsApp (SVG) -->
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.39a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.05c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08 1-2.37.24-.29.53-.36.71-.36.18 0 .35 0 .5.01.16.01.38-.06.6.46.24.57.8 1.98.87 2.12.07.14.11.31.02.5-.09.19-.14.31-.28.47-.14.16-.29.36-.42.48-.14.14-.29.29-.12.57.16.29.73 1.2 1.57 1.95 1.08.96 1.99 1.26 2.28 1.4.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.63-.14.26.09 1.65.78 1.93.92.29.14.48.21.55.33.07.13.07.71-.17 1.39z"/></svg>
+      <!-- Текст кнопки -->
+      Ordina su WhatsApp
+    <!-- Конец кнопки -->
+    </a>
+  <!-- Конец контента -->
+  </div>
+  <!-- Иконка скролла вниз -->
+  <div class="scroll-hint" aria-hidden="true" onclick="scrollDown()">
+    <!-- SVG стрелки -->
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+  <!-- Конец иконки скролла -->
+  </div>
+<!-- Конец блока HERO -->
+</header>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<main>
+
+  <!-- ============ СЕКЦИЯ PIZZE ============ -->
+  <section id="pizze" class="container">
+    <!-- Заголовок секции -->
+    <div class="section-head" style="--stripe:var(--red)">
+      <div>
+        <h2>Pizze 🍕</h2>
+        <span class="sub">Forno a legna · impasto artigianale</span>
+      </div>
+    </div>
+
+    <!-- Подзаголовок: LE NOSTRE PIZZE -->
+    <h3 style="font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:22px 0 10px 14px;">LE NOSTRE PIZZE</h3>
+    <!-- Сетка для базовых пицц -->
+    <div class="grid" data-animate>
+      <!-- Пицца: MARINARA -->
+      <article class="dish pizza"><h3>MARINARA</h3><p>pomodoro, aglio, olio</p><div class="price">€ 4,50</div></article>
+      <!-- Пицца: MARGHERITA -->
+      <article class="dish pizza"><h3>MARGHERITA</h3><p>pomodoro, mozzarella</p><div class="price">€ 5,00</div></article>
+    <!-- Конец сетки базовых пицц -->
+    </div>
+
+    <!-- Подзаголовок: PIZZE da € 6,00 -->
+    <h3 style="font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:26px 0 10px 14px;">PIZZE da € 6,00</h3>
+    <!-- Сетка для пицц по 6.00 -->
+    <div class="grid" data-animate>
+      <!-- Пицца: CALABRESE -->
+      <article class="dish pizza"><h3>CALABRESE</h3><p>pomodoro, mozzarella, salame piccante</p><div class="price">€ 6,00</div></article>
+      <!-- Пицца: PATATINE -->
+      <article class="dish pizza"><h3>PATATINE</h3><p>pomodoro, mozzarella, patatine</p><div class="price">€ 6,00</div></article>
+      <!-- Пицца: PROSCIUTTO -->
+      <article class="dish pizza"><h3>PROSCIUTTO</h3><p>pomodoro, mozzarella, prosciutto cotto</p><div class="price">€ 6,00</div></article>
+      <!-- Пицца: PUGLIESE -->
+      <article class="dish pizza"><h3>PUGLIESE</h3><p>pomodoro, mozzarella, cipolle, origano</p><div class="price">€ 6,00</div></article>
+      <!-- Пицца: SALSICCIA -->
+      <article class="dish pizza"><h3>SALSICCIA</h3><p>pomodoro, mozzarella, salsiccia</p><div class="price">€ 6,00</div></article>
+      <!-- Пицца: WÜRSTEL -->
+      <article class="dish pizza"><h3>WÜRSTEL</h3><p>pomodoro, mozzarella, würstel</p><div class="price">€ 6,00</div></article>
+    <!-- Конец сетки пицц по 6.00 -->
+    </div>
+
+    <!-- Подзаголовок: PIZZE da € 6,50 -->
+    <h3 style="font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:26px 0 10px 14px;">PIZZE da € 6,50</h3>
+    <!-- Сетка для пицц по 6.50 -->
+    <div class="grid" data-animate>
+      <!-- Пицца: AFFUMICATA -->
+      <article class="dish pizza"><h3>AFFUMICATA</h3><p>pomodoro, scamorza affumicata, pancetta</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: AMERICANA -->
+      <article class="dish pizza"><h3>AMERICANA</h3><p>pomodoro, mozzarella, würstel, patatine</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: BIANCANEVE -->
+      <article class="dish pizza"><h3>BIANCANEVE</h3><p>mozzarella, ricotta, salsiccia, grana</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: BREMBATE -->
+      <article class="dish pizza"><h3>BREMBATE</h3><p>pomodoro, mozzarella, salame piccante, zola</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: BRIE E SPECK -->
+      <article class="dish pizza"><h3>BRIE E SPECK</h3><p>pomodoro, mozzarella, brie, speck</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: CALIFORNIA -->
+      <article class="dish pizza"><h3>CALIFORNIA</h3><p>pomodoro, mozzarella, pancetta, cipolla</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: CAPRESE -->
+      <article class="dish pizza"><h3>CAPRESE</h3><p>pomodoro, mozzarella, basilico, pomodorini</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: CRUDO -->
+      <article class="dish pizza"><h3>CRUDO</h3><p>pomodoro, mozzarella, prosciutto crudo</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: GAMBERETTI -->
+      <article class="dish pizza"><h3>GAMBERETTI</h3><p>pomodoro, mozzarella, gamberetti</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: MONZESE -->
+      <article class="dish pizza"><h3>MONZESE</h3><p>pomodoro, mozzarella, scamorza, salsiccia</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: NAPOLI -->
+      <article class="dish pizza"><h3>NAPOLI</h3><p>pomodoro, mozzarella, acciughe, origano</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: OSIO -->
+      <article class="dish pizza"><h3>OSIO</h3><p>pom., mozzarella, scamorza, salame piccante</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: REGINA -->
+      <article class="dish pizza"><h3>REGINA</h3><p>pomodoro, mozzarella, zola, noci</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: SALMONE (ошибка в листовке сохранена как просил) -->
+      <article class="dish pizza"><h3>SALMONE</h3><p>pomodoro, mozzarella, salme</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: SAPORITA -->
+      <article class="dish pizza"><h3>SAPORITA</h3><p>pomodoro, mozzarella, rucola, speck</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: SILVIA -->
+      <article class="dish pizza"><h3>SILVIA</h3><p>mozzarella, ricotta, spinaci, grana</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: SPECIAL -->
+      <article class="dish pizza"><h3>SPECIAL</h3><p>pomodoro, mozzarella, prosciutto, panna</p><div class="price">€ 6,50</div></article>
+      <!-- Пицца: SPECK E ZOLA -->
+      <article class="dish pizza"><h3>SPECK E ZOLA</h3><p>pomodoro, mozzarella, speck, zola</p><div class="price">€ 6,50</div></article>
+    <!-- Конец сетки пицц по 6.50 -->
+    </div>
+
+    <!-- Подзаголовок: PIZZE da € 7,00 -->
+    <h3 style="font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:26px 0 10px 14px;">PIZZE da € 7,00</h3>
+    <!-- Сетка для пицц по 7.00 -->
+    <div class="grid" data-animate>
+      <!-- Пицца: ANTICA -->
+      <article class="dish pizza"><h3>ANTICA</h3><p>pomodoro, mozzarella, porcini, speck</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: BISMARCK -->
+      <article class="dish pizza"><h3>BISMARCK</h3><p>pomodoro, mozzarella, prosciutto, uova, grana</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: CONTADINA -->
+      <article class="dish pizza"><h3>CONTADINA</h3><p>pom., mozz., radicchio, peperoni, salsiccia</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: DEL SUD -->
+      <article class="dish pizza"><h3>DEL SUD</h3><p>mozzarella, salsiccia, friarielli</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: EGIZIANA -->
+      <article class="dish pizza"><h3>EGIZIANA</h3><p>pomodoro, mozzarella, melanzane, zola</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: EUROPA -->
+      <article class="dish pizza"><h3>EUROPA</h3><p>pom., mozzarella, scamorza, prosciutto cotto</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: HAMZA -->
+      <article class="dish pizza"><h3>HAMZA</h3><p>pomodoro, mozzarella, tonno, patatine</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: INSALATA -->
+      <article class="dish pizza"><h3>INSALATA</h3><p>pomodoro fresco, mozzarella, olio, rucola, grana</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: PATATOSA -->
+      <article class="dish pizza"><h3>PATATOSA</h3><p>pomodoro, mozzarella, prosciutto cotto, patate</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: PESCATORE -->
+      <article class="dish pizza"><h3>PESCATORE</h3><p>pomodoro, mozzarella, tonno, cipolla</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: PROSCIUTTO E FUNGHI -->
+      <article class="dish pizza"><h3>PROSCIUTTO E FUNGHI</h3><p>pomodoro, mozzarella, prosciutto, funghi</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: PROSCIUTTO E WÜRSTEL -->
+      <article class="dish pizza"><h3>PROSCIUTTO E WÜRSTEL</h3><p>pomodoro, mozzarella, prosciutto, würstel</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: ROMANA -->
+      <article class="dish pizza"><h3>ROMANA</h3><p>pomodoro, mozzarella, acciughe, capperi, olive</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: RUSTICA -->
+      <article class="dish pizza"><h3>RUSTICA</h3><p>pomodoro, mozzarella, salsiccia, patatine</p><div class="price">€ 7,00</div></article>
+      <!-- Пицца: TREVISANA -->
+      <article class="dish pizza"><h3>TREVISANA</h3><p>pom., mozz., radicchio, zucchine, scamorza</p><div class="price">€ 7,00</div></article>
+    <!-- Конец сетки пицц по 7.00 -->
+    </div>
+
+    <!-- Подзаголовок: PIZZE da € 7,50 -->
+    <h3 style="font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:26px 0 10px 14px;">PIZZE da € 7,50</h3>
+    <!-- Сетка для пицц по 7.50 -->
+    <div class="grid" data-animate>
+      <!-- Пицца: 2023 -->
+      <article class="dish pizza"><h3>2023</h3><p>pom., mozzarella, salame picc., peperoni, zola</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: 4 FORMAGGI -->
+      <article class="dish pizza"><h3>4 FORMAGGI</h3><p>pomodoro, mozzarella, formaggi</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: 4 STAGIONI -->
+      <article class="dish pizza"><h3>4 STAGIONI</h3><p>pom., mozzarella, prosciutto, funghi, carciofi</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: BERGAMASCA -->
+      <article class="dish pizza"><h3>BERGAMASCA</h3><p>pomodoro, mozzarella, funghi, zola, peperoni</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: CISERANO -->
+      <article class="dish pizza"><h3>CISERANO</h3><p>pomodoro, mozzarella, carne di kebab, salsa yogurt</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: GIAMAICA -->
+      <article class="dish pizza"><h3>GIAMAICA</h3><p>mozzarella, carne di kebab, friarielli</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: KARIM -->
+      <article class="dish pizza"><h3>KARIM</h3><p>pomodoro, mozzarella, zucchine, gamberetti</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: LARA -->
+      <article class="dish pizza"><h3>LARA</h3><p>pom., mozz., patatine, bufala, salmone</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: MARE E MONTI -->
+      <article class="dish pizza"><h3>MARE E MONTI</h3><p>pomodoro, mozzarella, porcini, gamberetti</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: MEDITERRANEA -->
+      <article class="dish pizza"><h3>MEDITERRANEA</h3><p>pom., mozz., zola, salame piccante, cipolla</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: MONTANARA -->
+      <article class="dish pizza"><h3>MONTANARA</h3><p>pom., mozzarella, bresaola, rucola, grana</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: PARMIGIANA -->
+      <article class="dish pizza"><h3>PARMIGIANA</h3><p>pom., mozz., melanzane, prosc., scamorza, grana</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: POTA -->
+      <article class="dish pizza"><h3>POTA</h3><p>pom., mozz., salame piccante, zola, patatine</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: PRIMAVERA -->
+      <article class="dish pizza"><h3>PRIMAVERA</h3><p>mozz., pom. fresco, melanzane, grana, rucola</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: SFINGE -->
+      <article class="dish pizza"><h3>SFINGE</h3><p>pom., mozz., prosc. cotto, brie, scaglie di grana</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: SICILIANA -->
+      <article class="dish pizza"><h3>SICILIANA</h3><p>pom., mozz., salame piccante, peperoni, olive</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: TRE FRATELLI -->
+      <article class="dish pizza"><h3>TRE FRATELLI</h3><p>pom., mozzarella, gamberetti, rucola, grana</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: VALTELLINA -->
+      <article class="dish pizza"><h3>VALTELLINA</h3><p>pom., mozzarella, funghi porcini, bresaola</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: VEGETARIANA -->
+      <article class="dish pizza"><h3>VEGETARIANA</h3><p>pom., mozz., zucchine, melanzane, peperoni</p><div class="price">€ 7,50</div></article>
+      <!-- Пицца: ZIZO -->
+      <article class="dish pizza"><h3>ZIZO</h3><p>pomodoro, mozzarella, tonno, patatine, zola</p><div class="price">€ 7,50</div></article>
+    <!-- Конец сетки пицц по 7.50 -->
+    </div>
+
+    <!-- Подзаголовок: PIZZE da € 8,00 -->
+    <h3 style="font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:26px 0 10px 14px;">PIZZE da € 8,00</h3>
+    <!-- Сетка для пицц по 8.00 -->
+    <div class="grid" data-animate>
+      <!-- Пицца: AMSTERDAM -->
+      <article class="dish pizza"><h3>AMSTERDAM</h3><p>pom., mozz., porcini, salsiccia, scamorza, grana</p><div class="price">€ 8,00</div></article>
+      <!-- Пицца: DIETA -->
+      <article class="dish pizza"><h3>DIETA</h3><p>impasto integrale, pomodoro, mozz. senza lattosio</p><div class="price">€ 8,00</div></article>
+      <!-- Пицца: PARADISO -->
+      <article class="dish pizza"><h3>PARADISO</h3><p>mozz., salmone, gamberetti, panna, grana</p><div class="price">€ 8,00</div></article>
+      <!-- Пицца: BOLTIERE -->
+      <article class="dish pizza"><h3>BOLTIERE</h3><p>pom., mozzarella, frutti di mare, porcini</p><div class="price">€ 8,00</div></article>
+      <!-- Пицца: BUFALA -->
+      <article class="dish pizza"><h3>BUFALA</h3><p>pom., mozzarella di bufala, rucola, pom. fresco</p><div class="price">€ 8,00</div></article>
+      <!-- Пицца: CALZOPIZZA -->
+      <article class="dish pizza"><h3>CALZOPIZZA</h3><p>metà calzone: ricotta e spinaci, metà pizza: mozz., pom., salsiccia, peperoni</p><div class="price">€ 8,00</div></article>
+      <!-- Пицца: CAPRICCIOSA -->
+      <article class="dish pizza"><h3>CAPRICCIOSA</h3><p>pom., mozz., prosc., funghi, carciofi, olive, acciughe</p><div class="price">€ 8,00</div></article>
+      <!-- Пицца: DIETA DOMANI -->
+      <article class="dish pizza"><h3>DIETA DOMANI</h3><p>ingredienti a sorpresa</p><div class="price">€ 8,00</div></article>
+      <!-- Пицца: FRUTTI DI MARE -->
+      <article class="dish pizza"><h3>FRUTTI DI MARE</h3><p>pomodoro, mozzarella, frutti di mare</p><div class="price">€ 8,00</div></article>
+      <!-- Пицца: MESSICANA -->
+      <article class="dish pizza"><h3>MESSICANA</h3><p>pom., mozz., salsiccia, pancetta, salame picc., olio picc.</p><div class="price">€ 8,00</div></article>
+      <!-- Пицца: TITO -->
+      <article class="dish pizza"><h3>TITO</h3><p>pom., mozz., carne di kebab, patatine, salsa yogurt</p><div class="price">€ 8,00</div></article>
+      <!-- Пицца: VASCO -->
+      <article class="dish pizza"><h3>VASCO</h3><p>pom., mozzarella, porcini, zola, rucola, grana</p><div class="price">€ 8,00</div></article>
+    <!-- Конец сетки пицц по 8.00 -->
+    </div>
+
+    <!-- Подзаголовок: PIZZE da € 8,50 -->
+    <h3 style="font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:26px 0 10px 14px;">PIZZE da € 8,50</h3>
+    <!-- Сетка для пицц по 8.50 -->
+    <div class="grid" data-animate>
+      <!-- Пицца: FRANCI -->
+      <article class="dish pizza"><h3>FRANCI</h3><p>pom., mozz. di bufala, crudo, zucchine, brie</p><div class="price">€ 8,50</div></article>
+      <!-- Пицца: GABRI -->
+      <article class="dish pizza"><h3>GABRI</h3><p>pom., mozz. di bufala, rucola, crudo, grana</p><div class="price">€ 8,50</div></article>
+      <!-- Пицца: GIGANTE -->
+      <article class="dish pizza"><h3>GIGANTE</h3><p>pom., mozz., prosc., würstel, patatine, scamorza</p><div class="price">€ 8,50</div></article>
+      <!-- Пицца: MASSIMO -->
+      <article class="dish pizza"><h3>MASSIMO</h3><p>pom., mozz., zola, funghi, tonno, pom. fresco, cipolla</p><div class="price">€ 8,50</div></article>
+    <!-- Конец сетки пицц по 8.50 -->
+    </div>
+
+    <!-- Дополнительные заметки по пиццам -->
+    <p style="font-size: 0.85rem; color: var(--gold); margin: 20px 14px 0;">OGNI AGGIUNTA SULLE PIZZE: + € 1,00<br>kebab e bufala: + € 2,00</p>
+
+    <!-- Подзаголовок: PIZA FAMIGLIA (из листовки перенесено в блок пицц) -->
+    <h3 style="font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin:34px 0 10px 14px;">PIZA FAMIGLIA</h3>
+    <!-- Сетка для семейных пицц -->
+    <div class="grid" data-animate>
+      <!-- Семейная: MARGHERITA -->
+      <article class="dish pizza"><h3>MARGHERITA</h3><div class="price">€ 16,00</div></article>
+      <!-- Семейная: 1/2 MARGHERITA 1/2 FARCITA -->
+      <article class="dish pizza"><h3>1/2 MARGHERITA 1/2 FARCITA</h3><div class="price">€ 18,00</div></article>
+      <!-- Семейная: FARCITA -->
+      <article class="dish pizza"><h3>FARCITA</h3><div class="price">€ 20,00</div></article>
+      <!-- Семейная: KEBAB -->
+      <article class="dish pizza"><h3>KEBAB</h3><div class="price">€ 22,00</div></article>
+    <!-- Конец сетки семейных пицц -->
+    </div>
+
+    <!-- ============ СЕКЦИЯ CALZONI ============ -->
+    <div class="section-head" style="--stripe:var(--gold); margin-top:34px;">
+      <div>
+        <h2>Calzoni 🫓</h2>
+        <span class="sub">Ripiegate e cotte al forno</span>
+      </div>
+    </div>
+    <!-- Сетка кальцоне -->
+    <div class="grid" data-animate>
+      <!-- Кальцоне: LISCIO -->
+      <article class="dish pizza"><h3>LISCIO</h3><p>pomodoro, mozzarella, prosciutto cotto</p><div class="price">€ 6,00</div></article>
+      <!-- Кальцоне: FARCITO -->
+      <article class="dish pizza"><h3>FARCITO</h3><p>pom., mozz., pr. cotto, funghi, carciofi</p><div class="price">€ 7,00</div></article>
+      <!-- Кальцоне: RICOTTA E SPINACI -->
+      <article class="dish pizza"><h3>RICOTTA E SPINACI</h3><p>pomodoro, mozzarella, ricotta, spinaci</p><div class="price">€ 7,00</div></article>
+      <!-- Кальцоне: NUTELLA -->
+      <article class="dish pizza"><h3>NUTELLA</h3><p>nutella, cocco, panna montata</p><div class="price">€ 5,00</div></article>
+      <!-- Кальцоне: 4 FORMAGGI -->
+      <article class="dish pizza"><h3>4 FORMAGGI</h3><p>pomodoro, mozzarella, zola, taleggio, scamorza</p><div class="price">€ 7,50</div></article>
+      <!-- Кальцоне: VEGETARIANO -->
+      <article class="dish pizza"><h3>VEGETARIANO</h3><p>pomodoro, mozzarella, melanzane, zucchine, peperoni</p><div class="price">€ 7,50</div></article>
+      <!-- Кальцоне: KEBAB -->
+      <article class="dish pizza"><h3>KEBAB</h3><p>pom., mozz., carne di kebab, funghi, salsa yogurt e picc.</p><div class="price">€ 8,00</div></article>
+    <!-- Конец сетки кальцоне -->
+    </div>
+  <!-- Конец секции Pizze -->
+  </section>
+
+  <!-- ============ СЕКЦИЯ KEBAB & PANINI ============ -->
+  <section id="kebab" class="container">
+    <!-- Заголовок секции -->
+    <div class="section-head" style="--stripe:var(--red)">
+      <div>
+        <h2>Kebab &amp; Panini 🥙</h2>
+        <span class="sub">Carne alla griglia · pane fresco</span>
+      </div>
+    </div>
+
+    <!-- Сетка кебаб и панини -->
+    <div class="grid" data-animate>
+      <!-- Кебаб: PIZZA KEBAB -->
+      <article class="dish kebab"><h3>PIZZA KEBAB</h3><p>pomodoro, mozzarella, pomod. fresco, carne di kebab, insalata, crauti, cipolla, salsa yogurt, salsa piccante</p><div class="price">€ 8,00</div></article>
+      <!-- Кебаб: PANINO KEBAB -->
+      <article class="dish kebab"><h3>PANINO KEBAB</h3><p>carne di kebab, pomodoro fresco, insalata, crauti, cipolle, salsa yogurt, salsa piccante</p><div class="price">€ 5,00</div></article>
+      <!-- Кебаб: PANINO KEBAB MAXI -->
+      <article class="dish kebab" style="text-align: center; justify-content: center; align-items: center; justify-items: center; padding: 10px;"><h3>PANINO KEBAB MAXI</h3><div class="price">€ 8,00</div></article>
+      <!-- Кебаб: PIADINA KEBAB -->
+      <article class="dish kebab"><h3>PIADINA KEBAB</h3><p>carne di kebab, pomodoro fresco, insalata, crauti, cipolle, salsa yogurt, salsa piccante</p><div class="price">€ 6,00</div></article>
+      <!-- Кебаб: PIADINA KEBAB MAXI -->
+      <article class="dish kebab" style="text-align: center; justify-content: center; align-items: center; justify-items: center; padding: 10px;"><h3>PIADINA KEBAB MAXI</h3><div class="price">€ 9,00</div></article>
+      <!-- Кебаб: PIATTO KEBAB -->
+      <article class="dish kebab"><h3>PIATTO KEBAB</h3><p>carne di kebab, pomodoro fresco, insalata, crauti, cipolle, salsa yogurt, salsa piccante</p><div class="price">€ 8,00</div></article>
+      <!-- Кебаб: PANINO O PIADINA COTOLETTA -->
+      <article class="dish kebab"><h3>PANINO O PIADINA COTOLETTA</h3><p>cotoletta di pollo, pomodoro fresco, insalata, fontina, ketchup, maionese</p><div class="price">€ 5,00</div></article>
+      <!-- Кебаб: PANINO A SCELTA -->
+      <article class="dish kebab"><h3>PANINO A SCELTA</h3><p>ingredienti a scelta del cliente</p><div class="price">DA € 5,00</div></article>
+      <!-- Кебаб: PANINO FALAFEL -->
+      <article class="dish kebab"><h3>PANINO FALAFEL</h3><div class="price">€ 5,00</div></article>
+    <!-- Конец сетки кебаб -->
+    </div>
+
+    <!-- Заметки по добавкам к тесту -->
+    <p style="font-size: 0.85rem; color: var(--red); margin: 20px 14px 0;">IMPASTO INTEGRALE: + € 1,00<br>MOZZARELLA SENZA LATTOSIO: + € 2,00</p>
+
+    <!-- Подзаголовок: FOCACCE -->
+    <h3 style="font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--red); margin:34px 0 10px 14px;">Focacce</h3>
+    <!-- Сетка фокаччи -->
+    <div class="grid" data-animate>
+      <!-- Фокачча: LISCIA -->
+      <article class="dish kebab"><h3>LISCIA</h3><p>grana, rosmarino, olio extravergine, origano</p><div class="price">€ 4,00</div></article>
+      <!-- Фокачча: CON CIPOLLA -->
+      <article class="dish kebab"><h3>CON CIPOLLA</h3><p>grana, cipolla, olio extravergine, origano</p><div class="price">€ 5,00</div></article>
+      <!-- Фокачча: DELLA CASA -->
+      <article class="dish kebab"><h3>DELLA CASA</h3><p>pomodorini, rucola, pr. crudo, origano, grana, olio</p><div class="price">€ 7,00</div></article>
+      <!-- Фокачча: DI CRISTINA -->
+      <article class="dish kebab"><h3>DI CRISTINA</h3><p>mozzarella di bufala, pr. crudo, zucchine</p><div class="price">€ 7,50</div></article>
+    <!-- Конец сетки фокаччи -->
+    </div>
+
+    <!-- ============ СЕКЦИЯ FRITTI ============ -->
+    <div class="section-head" style="--stripe:var(--gold); margin-top:34px;">
+      <div>
+        <h2>Fritti 🍟</h2>
+        <span class="sub">Da accompagnare o da soli</span>
+      </div>
+    </div>
+    <!-- Сетка фритюра -->
+    <div class="grid" data-animate>
+      <!-- Фритюр: VASCHETTA PATATINE -->
+      <article class="dish pizza"><h3>VASCHETTA PATATINE</h3><div class="price">€ 4,00</div></article>
+      <!-- Фритюр: CROCCHETTE DI PATATE VASCHETTA -->
+      <article class="dish pizza"><h3>CROCCHETTE DI PATATE VASCHETTA</h3><div class="price">€ 4,50</div></article>
+      <!-- Фритюр: NUGGETS DI POLLO VASCHETTA -->
+      <article class="dish pizza"><h3>NUGGETS DI POLLO VASCHETTA</h3><div class="price">€ 6,00</div></article>
+      <!-- Фритюр: PANZEROTTO FRITTO -->
+      <article class="dish pizza"><h3>PANZEROTTO FRITTO</h3><div class="price">€ 6,00</div></article>
+    <!-- Конец сетки фритюра -->
+    </div>
+  <!-- Конец секции Kebab -->
+  </section>
+
+  <!-- ============ СЕКЦИЯ OFFERTE ============ -->
+  <section id="offerte" class="offerte">
+    <div class="container">
+      <!-- Заголовок секции -->
+      <div class="section-head" style="--stripe:var(--red)">
+        <div>
+          <h2>Offerte di Mezzogiorno ⭐</h2>
+          <span class="sub">Pranzo veloce, prezzo pieno di gusto</span>
+        </div>
+      </div>
+      <!-- Список офферов -->
+      <div class="offer-list" data-animate>
+        <!-- Оффер 1 -->
+        <div class="offer-row"><span class="name">PIZZA a scelta tra quelle del menù + BIBITA</span><span class="price">€ 6,50</span></div>
+        <!-- Оффер 2 -->
+        <div class="offer-row"><span class="name">PANINO KEBAB + BIBITA</span><span class="price">€ 6,00</span></div>
+        <!-- Оффер 3 -->
+        <div class="offer-row"><span class="name">PIADINA KEBAB + BIBITA</span><span class="price">€ 6,00</span></div>
+        <!-- Оффер 4 -->
+        <div class="offer-row"><span class="name">PANINO FALAFEL + BIBITA</span><span class="price">€ 6,00</span></div>
+        <!-- Оффер 5 -->
+        <div class="offer-row"><span class="name">PANINO COTOLETTA + BIBITA</span><span class="price">€ 6,00</span></div>
+      <!-- Конец списка офферов -->
+      </div>
+      <!-- Условие офферов -->
+      <p class="offerte-note">dal lunedì al venerdì - festivi esclusi</p>
+    </div>
+  <!-- Конец секции Offerte -->
+  </section>
+
+  <!-- ============ СЕКЦИЯ CONSEGNA ============ -->
+  <section id="consegna" class="container">
+    <!-- Заголовок секции доставки -->
+    <div class="section-head" style="--stripe:var(--gold)">
+      <div>
+        <h2>Consegna a Domicilio 🛵</h2>
+        <span class="sub">Direttamente a casa tua</span>
+      </div>
+    </div>
+    <!-- Сетка условий доставки -->
+    <div class="consegna-grid" data-animate>
+      <!-- Условие: время -->
+      <div class="consegna-item"><span class="ic">🕐</span> ALLA SERA</div>
+      <!-- Условие: минимальный заказ -->
+      <div class="consegna-item"><span class="ic">📦</span> ordine minimo € 10,00</div>
+      <!-- Условие: цена доставки -->
+      <div class="consegna-item"><span class="ic">💶</span> € 1,00 per tutta la consegna</div>
+      <!-- Условие: бесплатная доставка (обед) -->
+      <div class="consegna-item"><span class="ic">✅</span> GRATUITA (offerte di mezzogiorno, min. € 10,00)</div>
+      <!-- Условие: агрегаторы -->
+      <div class="consegna-item" style="grid-column:1/-1; text-align: center; justify-items: center; justify-content: center;"><span style="text-align: center;" class="ic">🛵</span> JUST EAT | deliveroo</div>
+      <!-- Важное примечание по аллергенам -->
+      <div class="consegna-item" style="grid-column:1/-1; text-align: center; font-size: 0.8rem; line-height: 1.4; color: var(--gold);"> Si avvisa la gentile clientela che negli alimenti e nelle bevande preparati e somministrati in questo esercizio, possono essere contenuti ingredienti o coadiuvanti considerati allergeni, i clienti sono invitati a comunicare al personale eventuali allergie o intolleranze.</div>
+    <!-- Конец сетки условий доставки -->
+    </div>
+  <!-- Конец секции Consegna -->
+  </section>
+
+  <!-- ============ СЕКЦИЯ INFO & CONTATTI ============ -->
+  <section id="info" class="container">
+    <!-- Заголовок контактов -->
+    <div class="section-head" style="--stripe:var(--gold)">
+      <div>
+        <h2>Info &amp; Contatti</h2>
+        <span class="sub">Dove trovarci</span>
+      </div>
+    </div>
+    <!-- Карточка с контактами -->
+    <div class="info-card" data-animate>
+      <!-- Локация -->
+      <div class="info-row"><span class="ic">📍</span> Piazza IV Novembre, 2 - BOLTIERE</div>
+      <!-- Телефоны -->
+      <div class="info-row"><span class="ic">📞</span> 035.28.14.399 | 366.977.31.69 | 388.091.22.85</div>
+      <!-- График работы -->
+      <div class="info-row"><span class="ic">🕐</span> Aperto tutti i giorni - 7 su 7 | 10:00 - 14:30 | 17:00 - 23:00</div>
+      <!-- Печь -->
+      <div class="info-row"><span class="ic">🪵</span> FORNO A LEGNA</div>
+      <!-- Оплата -->
+      <div class="info-row"><span class="ic">💳</span> Pago BANCOMAT</div>
+
+      <!-- ============ GOOGLE MAPS EMBED ============ -->
+    <!-- Контейнер для карты, чтобы она была адаптивной -->
+    <div class="map-wrapper" style="margin-top: 25px; border-radius: 12px; overflow: hidden; height: 300px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2786.136069904975!2d9.58414407622947!3d45.61730072385157!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47814d0dad317ed1%3A0x2ded708c161b62ec!2sTre%20Fratelli!5e0!3m2!1sit!2sit!4v1721385000000!5m2!1sit!2sit" 
+        width="100%" 
+        height="100%" 
+        style="border:0; filter: grayscale(0.7) invert(0.9);" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    <!-- Конец контейнера карты -->
+    </div>
+      <!-- Кнопка карты -->
+      <a class="maps-btn" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x47814d0dad317ed1:0x2ded708c161b62ec?sa=X&ved=1t:8290&ictx=111" target="_blank" rel="noopener">
+        Apri su Google Maps
+      </a>
+    <!-- Конец карточки -->
+    </div>
+  <!-- Конец секции Info -->
+  </section>
+
+
+<!-- Конец основного контента -->
+</main>
+
+<!-- Подвал сайта -->
+<footer>
+  <!-- Копирайт заведения -->
+  <p>© 2025 PIZZA E KEBAB D'ASPORTO - TRE FRATELLI · Boltiere</p>
+  <!-- Кредит стартапа (WebTech BG) -->
+  <p class="credit">menu digitale by <a href="https://webtech-bg.it" target="_blank" rel="noopener">webtech-bg.it</a></p>
+</footer>
+
+<!-- Плавающая кнопка WhatsApp -->
+<a class="fab" id="fabWhatsapp" href="#" target="_blank" rel="noopener" aria-label="Ordina su WhatsApp">
+  <!-- Иконка WhatsApp -->
+  <svg viewBox="0 0 24 24" fill="#04210f"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.39a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.05c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08 1-2.37.24-.29.53-.36.71-.36.18 0 .35 0 .5.01.16.01.38-.06.6.46.24.57.8 1.98.87 2.12.07.14.11.31.02.5-.09.19-.14.31-.28.47-.14.16-.29.36-.42.48-.14.14-.29.29-.12.57.16.29.73 1.2 1.57 1.95 1.08.96 1.99 1.26 2.28 1.4.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.63-.14.26.09 1.65.78 1.93.92.29.14.48.21.55.33.07.13.07.71-.17 1.39z"/></svg>
+</a>
+
+<script>
+(function(){
+  // ---- WhatsApp CTA setup ----
+  var phone = "393880912285"; // placeholder — sostituire con il numero WhatsApp reale del ristorante
+  var msg = encodeURIComponent("Ciao Tre Fratelli, vorrei ordinare...");
+  var waUrl = "https://wa.me/" + phone + "?text=" + msg;
+  document.getElementById('heroWhatsapp').href = waUrl;
+  document.getElementById('fabWhatsapp').href = waUrl;
+
+  // ---- Smooth scroll on nav click ----
+  var navBtns = document.querySelectorAll('.nav-btn');
+  navBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-target');
+      var el = document.getElementById(id);
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  // ---- Fade-in animation for grids/lists on scroll ----
+  var animEls = document.querySelectorAll('[data-animate]');
+  var revealObserver = new IntersectionObserver(function(entries, obs){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  animEls.forEach(function(el){ revealObserver.observe(el); });
+})();
+
+// При нажатии на стрелочку вниз:
+function scrollDown(){
+  const p = document.getElementById('pizze');
+  if(p){
+    p.scrollIntoView({ 
+      behavior: 'smooth', block: 'start'
+    });
+  }
+};
+
+</script>
+
+</body>
+</html>
